@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pediatric Dose Calculator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+      color: #fff;
+      text-align: center;
+    }
+    header {
+      padding: 1rem;
+      background: #F58F7C;
+      color: #0d0d0d;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-bottom: 2px solid #F2C4CE;
+    }
+    .container {
+      margin: 1rem auto;
+      max-width: 700px;
+      padding: 1rem;
+      background: #111;
+      border-radius: 1rem;
+      box-shadow: 0 0 15px rgba(242,196,206,0.3);
+    }
+    label, select, input {
+      display: block;
+      margin: 1rem auto;
+      font-size: 1rem;
+    }
+    input, select {
+      width: 90%;
+      padding: 0.7rem;
+      border-radius: 0.5rem;
+      border: none;
+    }
+    button {
+      padding: 0.7rem 1.5rem;
+      background: linear-gradient(135deg, #F2C4CE, #F58F7C);
+      color: #0d0d0d;
+      border: none;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .result {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #222;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 10px rgba(245,143,124,0.3);
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <header>👶 Pediatric Dose Calculator</header>
+  <div class="container">
+    <label for="drug">Select Drug:</label>
+    <select id="drug">
+      <optgroup label="IV Drugs">
+        <option value="adrenaline">Adrenaline 0.2mg/kg/dose IV</option>
+        <option value="paracetamol_iv">Paracetamol 5mg/kg/dose IV SOS</option>
+        <option value="ondansetron">Ondansetron 0.2mg/kg IV</option>
+        <option value="pantoprazole">Pantoprazole 1mg/kg IV</option>
+        <option value="ranitidine">Ranitidine 2mg/kg IV BD</option>
+        <option value="amoxclav_iv">Amox-Clav 30mg/kg IV TDS</option>
+        <option value="amikacin">Amikacin 15mg/kg/day IV BD</option>
+        <option value="piptaz">Piptaz 75mg/kg IV TDS</option>
+        <option value="clindamycin">Clindamycin 20mg/kg/day IV QDS</option>
+        <option value="metronidazole">Metronidazole 15mg/kg loading, 7.5mg/kg IV TDS</option>
+        <option value="linezolid">Linezolid 20mg/kg/day IV BD</option>
+        <option value="ceftriaxone">Ceftriaxone 50mg/kg IV BD</option>
+        <option value="cefotaxime">Cefotaxime 50mg/kg IV BD/TDS</option>
+        <option value="artesunate">Artesunate 2.5mg/kg/day IV OD</option>
+        <option value="meropenem">Meropenem 20mg/kg IV BD</option>
+        <option value="vancomycin">Vancomycin 15mg/kg IV TDS</option>
+        <option value="ofloxacin">Ofloxacin 10mg/kg IV BD</option>
+        <option value="levofloxacin">Levofloxacin 10mg/kg/day IV BD</option>
+        <option value="cefosalbactam">Cefosalbactam 40mg/kg/day IV BD</option>
+        <option value="fluconazole">Fluconazole 12mg/kg loading, 6mg/kg/day IV OD</option>
+        <option value="cotrimoxazole">Co-trimoxazole 10mg/kg IV BD</option>
+        <option value="colistin">Colistin 75000 IU/kg/day IV TDS</option>
+        <option value="hydrocortisone">Hydrocortisone 5mg/kg IV QDS</option>
+        <option value="dexamethasone">Dexamethasone 0.3mg/kg IV BD</option>
+        <option value="phenobarbitone">Phenobarbitone loading/maintenance IV</option>
+        <option value="phenytoin">Phenytoin loading/maintenance IV</option>
+        <option value="levetiracetam">Levetiracetam loading/maintenance IV</option>
+        <option value="avil">Avil 0.5mg/kg/day IV</option>
+        <option value="diclofenac">Diclofenac 3mg/kg IV</option>
+        <option value="tranexamic">Tranexamic 25mg/kg IV</option>
+      </optgroup>
+      <optgroup label="Oral Drugs">
+        <option value="paracetamol_oral">Paracetamol 15mg/kg/dose PO</option>
+        <option value="ibuprofen">Ibuprofen 10mg/kg/dose PO</option>
+        <option value="cefixime">Cefixime 10-20mg/kg/day PO BD</option>
+        <option value="azithromycin">Azithromycin 10mg/kg/day PO OD</option>
+        <option value="amoxclav_oral">Amox-Clav 45mg/kg/day PO BD</option>
+        <option value="amoxicillin_oral">Amoxicillin 15mg/kg/dose PO TDS</option>
+        <option value="terbutaline">Terbutaline drops 0.25mg/kg/day</option>
+        <option value="chlorpheniramine">Chlorpheniramine 0.35mg/kg/day PO TDS</option>
+        <option value="levocetirizine">Levocetirizine 0.125mg/kg/dose PO BD</option>
+        <option value="domperidone">Domperidone 0.5mg/kg/dose</option>
+        <option value="dextromethorphan">Dextromethorphan 7.5-10mg/dose TDS</option>
+        <option value="salbutamol">Salbutamol 0.4mg/kg/day TDS</option>
+        <option value="dicyclomine">Dicyclomine 5-10mg/kg/dose QDS</option>
+        <option value="mefenamic">Mefenamic acid 5mg/kg/dose QDS</option>
+      </optgroup>
+    </select>
+
+    <label for="weight">Enter Weight (kg):</label>
+    <input type="number" id="weight" min="0" step="0.1" />
+
+    <button onclick="calculateDose()">Calculate</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const drugData = {
+      adrenaline: { dose: 0.2, freq: 1, conc: 1, dilution: "1:9", unit:"mg/ml" },
+      paracetamol_iv: { dose: 5, freq: "SOS", conc: 150, dilution: "1:9", unit:"mg/ml" },
+      ondansetron: { dose: 0.2, freq: 1, conc: 2, dilution: "plain", unit:"mg/ml" },
+      pantoprazole: { dose: 1, freq: 1, conc: 4, dilution: "plain", unit:"mg/ml" },
+      ranitidine: { dose: 2, freq: 2, conc: 25, dilution: "plain", unit:"mg/ml" },
+      amoxclav_iv: { dose: 30, freq: 3, conc: 100, dilution: "plain", unit:"mg/ml" },
+      amikacin: { dose: 15, freq: 2, conc: 100, dilution: "plain", unit:"mg/ml" },
+      piptaz: { dose: 75, freq: 3, conc: 100, dilution: "plain", unit:"mg/ml" },
+      clindamycin: { dose: 20, freq: 4, conc: 150, dilution: "plain", unit:"mg/ml" },
+      metronidazole: { dose: 7.5, freq: 3, conc: 5, dilution: "plain", unit:"mg/ml", loading: 15 },
+      linezolid: { dose: 20, freq: 2, conc: 2, dilution: "plain", unit:"mg/ml" },
+      ceftriaxone: { dose: 50, freq: 2, conc: 100, dilution: "plain", unit:"mg/ml" },
+      cefotaxime: { dose: 50, freq: "BD/TDS", conc: 100, dilution: "plain", unit:"mg/ml" },
+      artesunate: { dose: 2.5, freq: 1, conc: 60, dilution: "plain", unit:"mg/ml" },
+      meropenem: { dose: 20, freq: 2, conc: 100, dilution: "plain", unit:"mg/ml" },
+      vancomycin: { dose: 15, freq: 3, conc: 100, dilution: "plain", unit:"mg/ml" },
+      ofloxacin: { dose: 10, freq: 2, conc: 2, dilution: "plain", unit:"mg/ml" },
+      levofloxacin: { dose: 10, freq: 2, conc: 2, dilution: "plain", unit:"mg/ml" },
+      cefosalbactam: { dose: 40, freq: 2, conc: 100, dilution: "plain", unit:"mg/ml" },
+      fluconazole: { dose: 6, freq: 1, conc: 2, dilution: "plain", unit:"mg/ml", loading: 12 },
+      cotrimoxazole: { dose: 10, freq: 2, conc: 24, dilution: "plain", unit:"mg/ml" },
+      colistin: { dose: 75000, freq: 3, conc: 100000, dilution: "plain", unit:"IU/ml" },
+      hydrocortisone: { dose: 5, freq: 4, conc: 100, dilution: "plain", unit:"mg/ml" },
+      dexamethasone: { dose: 0.3, freq: 2, conc: 4, dilution: "1:9", unit:"mg/ml" },
+      // Phenobarbitone, Phenytoin, Levetiracetam special logic
+      avil: { dose: 0.5, freq: 1, conc: 22.7, dilution: "plain", unit:"mg/ml" },
+      diclofenac: { dose: 3, freq: 1, conc: 25, dilution: "plain", unit:"mg/ml" },
+      tranexamic: { dose: 25, freq: 1, conc: 100, dilution: "plain", unit:"mg/ml" },
+
+      // Oral
+      paracetamol_oral: { dose: 15, freq: "SOS", conc: 25, unit:"mg/ml" },
+      ibuprofen: { dose: 10, freq: 1, conc: 20, unit:"mg/ml" },
+      cefixime: { dose: 10, freq: 2, conc: 20, unit:"mg/ml" },
+      azithromycin: { dose: 10, freq: 1, conc: 40, unit:"mg/ml" },
+      amoxclav_oral: { dose: 45, freq: 2, conc: 228.5/5, unit:"mg/ml" },
+      amoxicillin_oral: { dose: 15, freq: 3, conc: 125/5, unit:"mg/ml" },
+      terbutaline: { dose: 0.25, freq: 1, conc: 0.25, unit:"mg/ml" },
+      chlorpheniramine: { dose: 0.35, freq: 3, conc: 15/5, unit:"mg/ml" },
+      levocetirizine: { dose: 0.125, freq: 2, conc: 2.5/5, unit:"mg/ml" },
+      domperidone: { dose: 0.5, freq: 1, conc: 1, unit:"mg/ml" },
+      dextromethorphan: { dose: 10, freq: 3, conc: 13.5/5, unit:"mg/ml" },
+      salbutamol: { dose: 0.4, freq: 3, conc: 2/5, unit:"mg/ml" },
+      dicyclomine: { dose: 7.5, freq: 4, conc: 10/5, unit:"mg/ml" },
+      mefenamic: { dose: 5, freq: 4, conc: 50/5, unit:"mg/ml" }
+    };
+
+    function calculateDose() {
+      const drugKey = document.getElementById("drug").value;
+      const weight = parseFloat(document.getElementById("weight").value);
+      const resultDiv = document.getElementById("result");
+
+      if (!weight || weight <= 0) {
+        resultDiv.innerHTML = "<p>Please enter a valid weight.</p>";
+        return;
+      }
+
+      const drug = drugData[drugKey];
+      if (!drug) {
+        resultDiv.innerHTML = "<p>Drug data not found.</p>";
+        return;
+      }
+
+      let dosePerKg = drug.dose;
+      let freq = drug.freq;
+      let conc = drug.conc;
+      let dilution = drug.dilution || "plain";
+
+      let totalDose = dosePerKg * weight;
+      let perDose = (typeof freq === "number") ? totalDose / freq : totalDose;
+
+      let volume = perDose / conc;
+      let dilutionNote = "";
+
+      if (dilution === "1:9" && volume <= 10) {
+        volume *= 10;
+        dilutionNote = " (1:9 dilution used)";
+      } else if (dilution === "1:9") {
+        dilutionNote = " (consider 1:9 dilution if dose is small)";
+      }
+
+      // Frequency text
+      let freqText = typeof freq === "number" ? (freq === 1 ? "OD" : freq === 2 ? "BD" : freq === 3 ? "TDS" : "QDS") : freq;
+
+      resultDiv.innerHTML = `
+        <h3>💊 ${drugKey.replace(/_/g," ").toUpperCase()}</h3>
+        <p>Dose per kg: <b>${dosePerKg} mg/kg</b></p>
+        <p>Total Dose: <b>${totalDose.toFixed(2)} mg</b></p>
+        <p>Frequency: <b>${freqText}</b></p>
+        <p>Volume per dose: <b>${volume.toFixed(2)} ml</b> ${dilutionNote}</p>
+        <p>Concentration: <b>${conc} ${drug.unit}</b></p>
+      `;
+    }
+  </script>
+</body>
+</html>
